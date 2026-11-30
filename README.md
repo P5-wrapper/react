@@ -1,9 +1,13 @@
 ![@P5-wrapper/react](https://socialify.git.ci/p5-wrapper/react/image?description=1&font=Rokkitt&forks=1&issues=1&language=1&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fc%2Fc6%2FP5.js_icon.svg%2F1920px-P5.js_icon.svg.png%3F20210812123459&name=1&owner=1&pattern=Floating%20Cogs&pulls=1&stargazers=1&theme=Auto)
 
-# @P5-wrapper/react
+# @p5-wrapper/react
 
-A component to integrate [P5.js](https://p5js.org/) sketches into
-[React](https://react.dev/) apps.
+A component to integrate [p5.js](https://p5js.org/) sketches into
+[React](https://react.dev/) apps. The component runs sketches in `p5` instance
+mode and owns the `p5` lifecycle. Instances are created when a sketch is
+provided, recreated when the `sketch` prop changes, and removed on unmount. The
+package is published to `npm` and also carries a live demo deployed to GitHub
+Pages.
 
 <details><summary>Migrating from version 4?</summary>
 <p>
@@ -18,15 +22,26 @@ Breaking changes in v5:
    - `P5WrapperClassName` → `CanvasContainerClassName`
 
 3. Peer dependencies
-   - `p5` >= 2.0.0
-   - `react` >= 19.0.0
-   - `react-dom` >= 19.0.0
+   - `p5`, `react` and `react-dom` (see [`package.json`](package.json))
 
 If you are still using version 4, you can find the documentation
-[here](https://github.com/P5-wrapper/react/tree/v4.4.1#readme).
+[the version 4 documentation](https://github.com/P5-wrapper/react/tree/v4.4.1#readme).
 
 </p>
 </details>
+
+## Features
+
+- `P5Canvas` component with deep-compared props so `p5` instances are not
+  needlessly recreated
+- Fallback, loading, and error UIs through the `fallback`, `loading`, and
+  `error` props
+- Custom props forwarded to the sketch's `updateWithProps` method, plus an
+  `updater` callback for bridging `p5` state back into `React`
+- Children of `P5Canvas` render on top of the canvas surface and can be styled
+  from your `CSS` of choice using the exported `CanvasContainerClassName`, as
+  shown in the [Children](#children) section
+- ESM and CJS builds with bundled types, published to `npm` with provenance
 
 ## Installation
 
@@ -39,45 +54,33 @@ your project.
 
 <details><summary>TypeScript setup</summary>
 
-`p5` ships its own type definitions, so no extra `@types` package is needed —
-TypeScript picks the types up from the `p5` package automatically.
+Both `p5` and this package ship their own type definitions, so no extra `@types`
+packages are needed. `TypeScript` picks the types up automatically.
 
 </details>
 
 <details><summary>Next.js setup</summary>
 
-For Next.js applications, use
-[our Next.js dynamic implementation](https://github.com/P5-wrapper/next):
+For `Next.js` applications, use
+[our `Next.js` dynamic implementation](https://github.com/P5-wrapper/next):
 
 ```shell
 [npm|yarn|pnpm] [install|add] p5 @p5-wrapper/next @p5-wrapper/react
 ```
 
 See
-[the Next.js dynamic implementation docs](https://github.com/P5-wrapper/next)
+[the `Next.js` dynamic implementation docs](https://github.com/P5-wrapper/next)
 for further details.
 
 </details>
 
-## Demo & Examples
-
-A live demo can be viewed at
-[P5-wrapper.github.io/react](https://P5-wrapper.github.io/react/). The
-repository also contains
-[example sketches](https://github.com/P5-wrapper/react/tree/main/demo/sketches).
-
-To run the examples locally:
-
-```sh
-git clone git@github.com:<your username>/react.git
-cd react
-pnpm install
-pnpm dev
-```
-
-Then open `http://localhost:5173` in a browser.
-
 ## Usage
+
+A [live demo](https://p5-wrapper.github.io/react/) is available to see some
+examples in action. The deployed examples are written in the
+[`demo/sketches`](https://github.com/P5-wrapper/react/tree/main/demo/sketches)
+directory. To run them locally, clone the repository, run `pnpm install`, then
+`pnpm dev`, and open `http://localhost:5173` in a browser.
 
 ### JavaScript
 
@@ -105,9 +108,9 @@ export function App() {
 }
 ```
 
-### TypeScript
+### `TypeScript`
 
-The `sketch` prop is a function that receives a p5 instance. You can type it
+The `sketch` prop is a function that receives a `p5` instance. You can type it
 using either the `Sketch` type or the `P5CanvasInstance` type:
 
 ```tsx
@@ -141,13 +144,14 @@ export function App() {
 > import { P5CanvasInstance } from "@p5-wrapper/react";
 >
 > function sketch(p5: P5CanvasInstance) {
->   /* ... */
+>   p5.setup = () => p5.createCanvas(600, 400);
 > }
 > ```
 
 ### Using abstracted setup and draw functions
 
-If you prefer to split your sketch logic into separate functions:
+If you would rather split your sketch setup and draw logic into separate
+functions, you can do that like so:
 
 ```jsx
 import * as React from "react";
@@ -296,16 +300,17 @@ export function App() {
 >
 > ```ts
 > function sketch(p5: P5CanvasInstance<MySketchProps>) {
->   /* ... */
+>   p5.setup = () => p5.createCanvas(600, 400);
 > }
 > ```
 
 ### Custom updaters
 
-If you need to bridge React state updates from within the p5 lifecycle — for
-example, reading `frameCount` or other instance properties to drive React state
-— you can use the `updater` prop. It receives a callback that runs alongside
-`updateWithProps` on every props change, but lives in the React layer:
+If you need to bridge `React` state updates from within the `p5` lifecycle, for
+example to read `frameCount` or other instance properties and use them to drive
+`React` state, the `updater` prop is there for exactly that. It receives a
+callback that runs alongside `updateWithProps` on every props change, but lives
+in the `React` layer:
 
 ```tsx
 import { P5Canvas, Sketch, SketchProps, Updater } from "@p5-wrapper/react";
@@ -345,9 +350,9 @@ export function App() {
 }
 ```
 
-The `updater` callback receives the p5 instance and the current sketch props. It
-is not passed to `updateWithProps`, so it does not leak React concerns into your
-sketch logic.
+The `updater` callback receives the `p5` instance and the current sketch props.
+It is not passed to `updateWithProps`, so it does not leak `React` concerns into
+your sketch logic.
 
 ### Children
 
@@ -355,7 +360,7 @@ To render a component on top of the sketch, add it as a child of `P5Canvas` and
 use the exported `CanvasContainerClassName` constant to style the overlay via
 CSS.
 
-<details><summary>Example with styled-components</summary>
+The following example uses styled-components:
 
 ```jsx
 import { CanvasContainerClassName, P5Canvas } from "@p5-wrapper/react";
@@ -405,9 +410,7 @@ export function App() {
 }
 ```
 
-</details>
-
-You can use any CSS-in-JS library or plain CSS — just target the wrapper class
+You can use any CSS-in-JS library or plain `CSS`. Just target the wrapper class
 as your root selector.
 
 ### Fallback UIs
@@ -474,7 +477,7 @@ export function App() {
 When no sketch is selected, the fallback UI is shown. Selecting a sketch
 replaces it with the canvas.
 
-### Error and Loading UIs
+### Error and loading UIs
 
 You can pass `error` and `loading` props to customise what is shown when
 something goes wrong or while the component is loading.
@@ -558,11 +561,11 @@ export function App() {
 }
 ```
 
-## P5 plugins and constructors
+### P5 plugins and constructors
 
 <details><summary>Using plugins (e.g. p5.sound)</summary>
 
-Since P5 is used in
+Since `p5` is used in
 [instance mode](https://github.com/processing/p5.js/wiki/Global-and-instance-mode),
 plugins are not loaded automatically. You need to set `p5` on the `window`
 object before importing the plugin:
@@ -631,10 +634,10 @@ export default function App() {
 Key points:
 
 - `p5` must be set on `window` before importing the plugin.
-- Audio must be triggered by a user action (e.g. a button click) — browsers
-  block autoplay.
-- Safari blocks audio from all tabs by default; users may need to change this in
-  their browser settings.
+- Audio must be triggered by a user action (e.g. a button click). Browsers block
+  autoplay.
+- `Safari` blocks audio from all tabs by default. Users may need to change this
+  in their browser settings.
 
 > **Note:** This example requires
 > [top level await](https://caniuse.com/mdn-javascript_operators_await_top_level),
@@ -658,21 +661,52 @@ instead of `p5.Vector.random2D()`.
 
 </details>
 
-## Development
+## Repository layout
 
-The source code for the component is in the `src` directory and the demo
-application is in the `demo` directory. You will need
-[Node.js](https://nodejs.org) and [pnpm](https://pnpm.io) — the exact versions
-are pinned in [`package.json`](package.json).
-
-To build, watch and serve the examples (which also watches the component
-source):
-
-```sh
-pnpm dev
+```
+./                         # repository root
+├── .agents/               # agent configuration (DotAgents protocol)
+├── .github/               # CI, CD, CodeQL workflows and the setup action
+├── config/                # Vite build configuration (library and demo)
+├── demo/                  # demo app and example sketches
+├── src/                   # library source (components, contracts, public barrel)
+├── tests/                 # Vitest tests mirroring src/
+├── .gitattributes         # git attributes
+├── .gitignore             # git ignore rules
+├── AGENTS.md              # agent-facing documentation
+├── biome.json             # Biome configuration
+├── CLAUDE.md              # symlink to AGENTS.md
+├── LICENSE                # MIT licence
+├── package.json           # pnpm manifest and scripts
+├── pnpm-lock.yaml         # pnpm lockfile
+├── pnpm-workspace.yaml    # pnpm workspace settings
+├── README.md              # this file
+└── tsconfig.json          # strict TypeScript config and path aliases
 ```
 
-### Contributing
+## Development
+
+| Command                | Description                                 |
+| ---------------------- | ------------------------------------------- |
+| `pnpm dev`             | Run the `Vite` dev server with the demo app |
+| `pnpm format`          | Format and lint-fix all files with `Biome`  |
+| `pnpm lint`            | Check formatting and lint with `Biome`      |
+| `pnpm test`            | Run the `Vitest` suite                      |
+| `pnpm test:coverage`   | Run tests with coverage                     |
+| `pnpm test:watch`      | Watch mode                                  |
+| `pnpm build:component` | Type check and build the `npm` library      |
+| `pnpm build:demo`      | Build the demo app only                     |
+| `pnpm build`           | Clean and build the library and the demo    |
+| `pnpm integrate`       | `lint`, `test`, and `build` in one command  |
+
+The usual flow is to edit, run `pnpm format`, and check with `pnpm lint`. Run
+`pnpm integrate` as the final check at the end of a changeset, before opening a
+pull request, to catch any CI failures early. CI runs these checks
+automatically. You will need [Node.js](https://nodejs.org) and
+[pnpm](https://pnpm.io). The exact versions are pinned in
+[`package.json`](package.json), so run `pnpm install` first.
+
+## Contributing
 
 Before opening a pull request, make sure your changes pass every quality gate:
 
@@ -680,24 +714,23 @@ Before opening a pull request, make sure your changes pass every quality gate:
 pnpm integrate
 ```
 
-This runs the same checks as CI — formatting, linting, tests, and builds. Pull
-requests are reviewed against the
+Pull requests are reviewed against the
 [pull request template](.github/PULL_REQUEST_TEMPLATE.md) and must keep the
 public API in `src/main.tsx` backwards compatible. Commits follow the
 [conventional commit](https://www.conventionalcommits.org) style (`feat:`,
-`fix:`, `chore:`, etc.) — emoji prefixes are only used by automated pull
+`fix:`, `chore:`, etc.). Emoji prefixes are only used by automated pull
 requests.
 
-The `typescript` dependency is pinned to the latest `6.x.x` release on purpose:
-TypeScript 7 (Go-based) is not yet feature compatible with the JavaScript-based
-v6 API that the build toolchain builds on. Please do not bump past `6.x.x` or
-widen the pin in pull requests — we wait for full feature parity before
-migrating to v7, no half measures.
+The `typescript` dependency pin in [`package.json`](package.json) is deliberate.
+The next major (Go-based) is not yet feature compatible with the
+JavaScript-based current API that the build toolchain builds on. Please do not
+bump past the pinned major or widen the pin in pull requests. We wait for full
+feature parity before migrating to the next major, no half measures.
 
-#### AI-assisted contributions
+### AI-assisted contributions
 
-Contributions developed with the assistance of an AI agent are welcome, but you
-— the developer — are always the ultimately responsible individual for your
+Contributions developed with the assistance of an AI agent are welcome, but you,
+the developer, are always the ultimately responsible individual for your
 contributions. AI agents cannot author or certify them. When AI assistance is
 used:
 
@@ -705,9 +738,15 @@ used:
   [Developer Certificate of Origin](https://developercertificate.org/) for the
   work yourself
 - Optionally credit the agent with an `Assisted-by: LLM` trailer in the commit
-  message, as
-  [recommended by the Linux kernel team](https://docs.kernel.org/process/coding-assistants.html)
+  message
 - Ensure all work adheres to the [MIT licence](LICENSE)
 
-See [`AGENTS.md`](AGENTS.md) for the full set of rules agents follow in this
-repository.
+## Documentation
+
+Agent-facing docs for this repo live in [`AGENTS.md`](AGENTS.md) and
+[`.agents/`](.agents/). The component source is in `src/` and the demo
+application is in `demo/`.
+
+## Licence
+
+This repository is licensed under the [MIT licence](./LICENSE).
