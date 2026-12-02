@@ -90,7 +90,7 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.0",
-    "@biomejs/biome": "2.6.6",
+    "@biomejs/biome": "2.6.9",
     "@microsoft/api-extractor": "^7.60.1",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -103,7 +103,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "gh-pages": "^6.3.0",
     "happy-dom": "^21.0.4",
-    "p5": "2.3.4",
+    "p5": "2.4.0",
     "p5.capture": "^1.6.1",
     "p5.record.js": "^0.3.0",
     "react": "19.3.1",
