@@ -3,9 +3,9 @@
   "description": "A wrapper component that allows you to utilise P5 sketches within React apps.",
   "version": "5.0.5",
   "type": "module",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=24.20.0"
+    "node": ">=26.0.0"
   },
   "homepage": "https://github.com/P5-wrapper/react",
   "license": "MIT",
