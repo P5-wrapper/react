@@ -18,7 +18,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup environment
         uses: ./.github/actions/setup
@@ -41,12 +41,10 @@ jobs:
     environment: production
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup environment
         uses: ./.github/actions/setup
-        with:
-          registry-url: "https://registry.npmjs.org"
 
       - name: Build the library
         run: pnpm build:component
@@ -54,21 +52,7 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Publish to NPM
-        id: publish
-        uses: JS-DevTools/npm-publish@v4
+      - name: Publish to npm and create release
+        uses: ./.github/actions/publish
         with:
-          access: "public"
-          provenance: true
-          token: ${{ secrets.NPM_TOKEN }}
-
-      - name: Create the GitHub release
-        if: steps.publish.outputs.type != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "v${{ steps.publish.outputs.version }}" \
-            --target "$GITHUB_SHA" \
-            --title "v${{ steps.publish.outputs.version }}" \
-            --generate-notes \
-            --notes-start-tag "v${{ steps.publish.outputs.old-version }}"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
