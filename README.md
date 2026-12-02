@@ -666,7 +666,7 @@ instead of `p5.Vector.random2D()`.
 ```
 ./                         # repository root
 ├── .agents/               # agent configuration (DotAgents protocol)
-├── .github/               # CI, CD, CodeQL workflows and the setup action
+├── .github/               # CI, CD, CodeQL, Pullfrog workflows and the setup action
 ├── config/                # Vite build configuration (library and demo)
 ├── demo/                  # demo app and example sketches
 ├── src/                   # library source (components, contracts, public barrel)
