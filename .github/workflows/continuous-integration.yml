@@ -18,7 +18,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup environment
         uses: ./.github/actions/setup
@@ -33,7 +33,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup environment
         uses: ./.github/actions/setup
@@ -82,7 +82,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup environment
         uses: ./.github/actions/setup
@@ -104,12 +104,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup environment
         uses: ./.github/actions/setup
-        with:
-          registry-url: "https://registry.npmjs.org"
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
@@ -117,10 +115,9 @@ jobs:
           name: build-artifacts
           path: dist/
 
-      - name: NPM publish dry run
-        uses: JS-DevTools/npm-publish@v4
+      - name: Dry-run publish check
+        id: publish
+        uses: ./.github/actions/publish
         with:
-          access: "public"
-          tag: "next"
           dry-run: true
-          token: ${{ secrets.NPM_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}

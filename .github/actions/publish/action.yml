@@ -1,0 +1,68 @@
+name: Publish
+
+description: Check publishability, publish to npm, and create the GitHub release
+
+inputs:
+  dry-run:
+    description: Run in dry-run mode
+    required: false
+    type: boolean
+    default: false
+  github-token:
+    description: GitHub token for creating the release
+    required: true
+    type: string
+  registry-url:
+    description: npm registry URL for authentication
+    required: false
+    type: string
+    default: "https://registry.npmjs.org"
+
+outputs:
+  should-publish:
+    description: Whether the current version is not yet published on the latest tag
+    value: ${{ steps.check.outputs.should-publish }}
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: package.json
+        cache: pnpm
+        registry-url: ${{ inputs.registry-url }}
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+
+    - name: Check if publishable
+      id: check
+      shell: bash
+      run: |
+        PKG=$(jq -r '.name' package.json)
+        VERSION=$(jq -r '.version' package.json)
+        PUBLISHED=$(pnpm view "$PKG" dist-tags.latest 2>/dev/null || true)
+        if [ "$PUBLISHED" = "$VERSION" ]; then
+          echo "should-publish=false" >> "$GITHUB_OUTPUT"
+          echo "::notice::$PKG@$VERSION is already published on latest"
+        else
+          echo "should-publish=true" >> "$GITHUB_OUTPUT"
+        fi
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+        echo "old-version=$PUBLISHED" >> "$GITHUB_OUTPUT"
+
+    - name: Publish to npm
+      if: ${{ inputs.dry-run == 'false' && steps.check.outputs.should-publish == 'true' }}
+      shell: bash
+      run: pnpm publish --access public --provenance --no-git-checks --ignore-scripts
+
+    - name: Create GitHub Release
+      if: ${{ inputs.dry-run == 'false' && steps.check.outputs.should-publish == 'true' }}
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      shell: bash
+      run: |
+        VERSION=$(jq -r '.version' package.json)
+        gh release create "v$VERSION" --generate-notes
