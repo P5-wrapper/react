@@ -15,7 +15,7 @@ owns the `p5` lifecycle.
 ./                         # repository root
 ├── .agents/               # agent configuration (DotAgents protocol)
 ├── .git/                  # git internals
-├── .github/               # CI, CD, CodeQL workflows and the setup composite action
+├── .github/               # CI, CD, CodeQL, Pullfrog workflows and the setup action
 ├── config/                # Vite config, mode switch, shared aliases, library and demo builds
 ├── demo/                  # GitHub Pages demo app (plain JSX) and example sketches
 ├── dist/                  # build output, gitignored
@@ -173,8 +173,11 @@ never cancels in-progress runs. It deploys the demo to GitHub Pages and
 publishes the package to `npm` with provenance plus a matching GitHub release
 with auto-generated notes. `CodeQL` runs on pull requests and pushes to `main`.
 `Dependabot` runs monthly for `npm` and GitHub Actions, one grouped pull request
-each, ignoring semver-major updates. Workflows declare `permissions: {}` at the
-top and grant minimal per-job permissions. Keep it this way.
+each, ignoring semver-major updates. `pullfrog.yml` runs on manual dispatch only
+and hands a prompt to the `Pullfrog` agent via OIDC (`id-token: write`).
+Workflows declare `permissions: {}` at the top and grant minimal per-job
+permissions, except `pullfrog.yml`, which declares `contents: read`. Keep it
+this way.
 
 ## Guardrails
 
