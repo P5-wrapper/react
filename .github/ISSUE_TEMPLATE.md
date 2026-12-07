@@ -18,11 +18,11 @@ Please fill out this template to help us address your issue as quickly as possib
 
 <!-- A clear and concise description of the issue -->
 
-## Expected Behavior
+## Expected Behaviour
 
 <!-- What did you expect to happen? -->
 
-## Actual Behavior
+## Actual Behaviour
 
 <!-- What actually happened? Include screenshots if applicable -->
 
