@@ -24,7 +24,7 @@ If you've discovered a bug in the library:
 2. If not, create [a new issue](https://github.com/p5-wrapper/react/issues/new)
    with the `bug` tag
 3. Include steps to reproduce the issue, then explain what the expected and
-   actual behaviors are
+   actual behaviours are
 
 ## Thought of a cool new feature?
 
@@ -38,7 +38,7 @@ If you have an idea for a new feature or enhancement:
 
 ## Community Support
 
-For general questions about p5.js (not specific to this wrapper), you can also
+For general questions about p5.js (not specific to this library), you can also
 check:
 
 - [p5.js forum](https://discourse.processing.org/c/p5js/10)

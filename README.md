@@ -1,4 +1,4 @@
-![@P5-wrapper/react](https://socialify.git.ci/p5-wrapper/react/image?description=1&font=Rokkitt&forks=1&issues=1&language=1&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fc%2Fc6%2FP5.js_icon.svg%2F1920px-P5.js_icon.svg.png%3F20210812123459&name=1&owner=1&pattern=Floating%20Cogs&pulls=1&stargazers=1&theme=Auto)
+![@p5-wrapper/react](https://socialify.git.ci/p5-wrapper/react/image?description=1&font=Rokkitt&forks=1&issues=1&language=1&logo=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2Fc%2Fc6%2FP5.js_icon.svg%2F1920px-P5.js_icon.svg.png%3F20210812123459&name=1&owner=1&pattern=Floating%20Cogs&pulls=1&stargazers=1&theme=Auto)
 
 # @p5-wrapper/react
 
@@ -25,7 +25,7 @@ Breaking changes in v5:
    - `p5`, `react` and `react-dom` (see [`package.json`](package.json))
 
 If you are still using version 4, you can find the documentation
-[the version 4 documentation](https://github.com/P5-wrapper/react/tree/v4.4.1#readme).
+[the version 4 documentation](https://github.com/p5-wrapper/react/tree/v4.4.1#readme).
 
 </p>
 </details>
@@ -62,14 +62,14 @@ packages are needed. `TypeScript` picks the types up automatically.
 <details><summary>Next.js setup</summary>
 
 For `Next.js` applications, use
-[our `Next.js` dynamic implementation](https://github.com/P5-wrapper/next):
+[our `Next.js` dynamic implementation](https://github.com/p5-wrapper/next):
 
 ```shell
 [npm|yarn|pnpm] [install|add] p5 @p5-wrapper/next @p5-wrapper/react
 ```
 
 See
-[the `Next.js` dynamic implementation docs](https://github.com/P5-wrapper/next)
+[the `Next.js` dynamic implementation docs](https://github.com/p5-wrapper/next)
 for further details.
 
 </details>
@@ -78,7 +78,7 @@ for further details.
 
 A [live demo](https://p5-wrapper.github.io/react/) is available to see some
 examples in action. The deployed examples are written in the
-[`demo/sketches`](https://github.com/P5-wrapper/react/tree/main/demo/sketches)
+[`demo/sketches`](https://github.com/p5-wrapper/react/tree/main/demo/sketches)
 directory. To run them locally, clone the repository, run `pnpm install`, then
 `pnpm dev`, and open `http://localhost:5173` in a browser.
 
