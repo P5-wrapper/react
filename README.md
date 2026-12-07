@@ -7,7 +7,7 @@ A component to integrate [p5.js](https://p5js.org/) sketches into
 mode and owns the `p5` lifecycle. Instances are created when a sketch is
 provided, recreated when the `sketch` prop changes, and removed on unmount. The
 package is published to `npm` and also carries a live demo deployed to GitHub
-Pages.
+`Pages`.
 
 <details><summary>Migrating from version 4?</summary>
 <p>
@@ -360,7 +360,7 @@ To render a component on top of the sketch, add it as a child of `P5Canvas` and
 use the exported `CanvasContainerClassName` constant to style the overlay via
 CSS.
 
-The following example uses styled-components:
+The following example uses `styled-components`:
 
 ```jsx
 import { CanvasContainerClassName, P5Canvas } from "@p5-wrapper/react";
