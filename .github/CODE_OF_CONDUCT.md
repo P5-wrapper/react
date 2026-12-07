@@ -61,7 +61,7 @@ representative at an online or offline event.
 Instances of abusive, harassing, or otherwise unacceptable behaviour may be
 reported to the community leaders responsible for enforcement by tagging
 [James Robb](https://github.com/jamesrweb) or
-[Eugene dyko](https://github.com/yevdyko) directly, or via GitHub's built-in
+[Eugene Dyko](https://github.com/yevdyko) directly, or via GitHub's built-in
 report feature for sensitive cases. All complaints will be reviewed and
 investigated promptly and fairly.
 

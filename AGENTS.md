@@ -91,7 +91,10 @@ uses `Vite` and `tsc`.
   `actions/checkout@v7`, never `actions/checkout@v7.0.1`). This matches the
   major-floor preference for toolchain ranges in `package.json`. `Dependabot`
   ignores semver-major updates and moves minor and patch versions, so exact pins
-  are unnecessary and only create drift between repositories
+  are unnecessary and only create drift between repositories. The one exception
+  is actions that publish no moving major tag (currently
+  `lucassabreu/comment-coverage-clover`), which take an exact pin that
+  `Dependabot` moves within the major
 - Babel plugin override: `pnpm-workspace.yaml` overrides the deprecated upstream
   `@babel/plugin-proposal-private-methods` with
   `npm:@babel/plugin-transform-private-methods` on the same major line. This was
