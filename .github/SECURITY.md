@@ -5,7 +5,7 @@
 | Version  | Supported          | Supported Until               |
 | -------- | ------------------ | ----------------------------- |
 | >= 5.x.x | :white_check_mark: | Next major version + 6 months |
-| >= 4.x.x | :white_check_mark: | 2026-01-18                    |
+| >= 4.x.x | :x:                | 2026-01-18                    |
 | >= 3.0.0 | :x:                | 2022-06-01                    |
 | <= 3.0.0 | :x:                | N/A                           |
 
@@ -20,7 +20,7 @@ To report a security vulnerability, please follow these steps:
    maintainers directly (see the [Contacts section](#contacts) below).
 
 Security issues are a priority, and we aim to resolve them within 48 hours. If
-we cannot resolve a security vulnerability in the wrapper itself, we will raise
+we cannot resolve a security vulnerability in the library itself, we will raise
 the issue upstream with relevant parties such as 3rd party package maintainers
 where possible.
 

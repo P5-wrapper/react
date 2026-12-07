@@ -51,7 +51,7 @@ owns the `p5` lifecycle.
 | `pnpm integrate`       | lint, test, and build in one command (CI mirror) |
 
 Run `pnpm integrate` as the final gate at the end of a changeset, before the
-change is considered complete. CI runs these checks on pull requests.
+change is considered complete. CI runs the same checks on every pull request.
 
 ## Standards
 
@@ -79,14 +79,22 @@ uses `Vite` and `tsc`.
   installs `pnpm` locally is their own affair. The `Node.js` engine range is
   declared in the `engines` field of `package.json`. The `pnpm-lock.yaml`
   lockfile is committed and must never be deleted or regenerated casually. Run
-  `pnpm install` after dependency changes and commit the resulting diff
+  `pnpm install` after dependency changes and commit the resulting lockfile diff
 - Supply chain: `pnpm-workspace.yaml` enforces `strictPeerDependencies`,
-  `minimumReleaseAgeStrict`, and a minimal `onlyBuiltDependencies` allowlist
-  (`esbuild` only). Do not add `postinstall`-executing packages to the allowlist
-  or widen these settings without explicit permission. Do not add exclusions
-  under `minimumReleaseAgeExclude` at all without express permission from the
-  user, with the reasoning given for approval. The goal is to avoid such
-  exclusions entirely to keep the supply-chain attack surface down
+  `minimumReleaseAgeStrict`, and a minimal `allowBuilds` allowlist (`esbuild`
+  only). Do not add `postinstall`-executing packages to the allowlist or widen
+  these settings without explicit permission. Do not add exclusions under
+  `minimumReleaseAgeExclude` at all without express permission from the user,
+  with the reasoning given for approval. The goal is to avoid such exclusions
+  entirely to keep the supply-chain attack surface down
+- GitHub Actions references use major tags only (for example
+  `actions/checkout@v7`, never `actions/checkout@v7.0.1`). This matches the
+  major-floor preference for toolchain ranges in `package.json`. `Dependabot`
+  ignores semver-major updates and moves minor and patch versions, so exact pins
+  are unnecessary and only create drift between repositories. The one exception
+  is actions that publish no moving major tag (currently
+  `lucassabreu/comment-coverage-clover`), which take an exact pin that
+  `Dependabot` moves within the major
 - Babel plugin override: `pnpm-workspace.yaml` overrides the deprecated upstream
   `@babel/plugin-proposal-private-methods` with
   `npm:@babel/plugin-transform-private-methods` on the same major line. This was
@@ -103,21 +111,20 @@ uses `Vite` and `tsc`.
   `useBlockStatements: "error"`. Its `$schema` key points at the installed
   `Biome`'s configuration schema so it always tracks the installed version.
   `pnpm format` runs `biome check --write .`. `pnpm lint` runs `biome check .`
-- `TypeScript`: `tsconfig.json` runs in strict mode with `noImplicitAny`. No
-  tsconfig option may be weakened. Path aliases (`@/*`, `@components/*`,
-  `@utils/*`, `@constants/*`, `@contracts/*`) are declared in both
-  `tsconfig.json` and `config/vite/common.ts` and must be kept in sync when
-  changed. Use `import { type Foo }` inline type imports, following the import
-  order `Biome` enforces. Avoid `as` casts in library code
-- Type suppressions: `@ts-expect-error` and `@ts-ignore` are permitted only with
-  a `@see` reference to the upstream issue or pull request that justifies them,
-  verified against that link. An unexplained suppression is treated as a type
-  assertion and must be fixed
-- No comments: Do not add comments to source files. The code should be
-  self-documenting. The exceptions are the suppression comments above and JSDoc
-  on exported contracts where a URL reference adds value. This rule does not
-  apply to this file, `README.md`, workflow files, or config files with existing
-  comments
+- `tsconfig.json` runs in strict mode with `noImplicitAny`. No tsconfig option
+  may be weakened. Path aliases (`@/*`, `@components/*`, `@utils/*`,
+  `@constants/*`, `@contracts/*`) are declared in both `tsconfig.json` and
+  `config/vite/common.ts` and must be kept in sync when changed
+- Use `import { type Foo }` inline type imports. Avoid `as` casts in library
+  code. `@ts-expect-error` / `@ts-ignore` suppressions are permitted only with a
+  `@see` reference to the upstream issue or pull request that justifies them
+- Do not add comments to source files. The code should be self-documenting. This
+  rule does not apply to this file, `README.md`, workflow files, or config files
+  with existing comments. The exceptions are the suppression comments above and
+  JSDoc on exported contracts where a URL reference adds value. This rule does
+  not apply to this file, `README.md`, workflow files, or config files with
+  existing comments
+
 - Testing: Write tests before or alongside the implementation, never as an
   afterthought. The public API in `src/main.tsx` is exercised through the test
   file in `tests/components/` (`P5Canvas.test.tsx`), which covers all three
@@ -131,12 +138,12 @@ uses `Vite` and `tsc`.
   and must not be removed. `afterEach` cleanup is mandatory. Do not reduce
   coverage of existing code. CI runs `pnpm test:coverage` and comments coverage
   deltas on pull requests
-- PR descriptions: When asked, create a `PR_DESCRIPTION.md` in the project root
-  (it is gitignored and must never be committed). Copy the entire template at
-  `.github/PULL_REQUEST_TEMPLATE.md`, do not remove any sections or HTML
-  comments, and fill in each section based on the actual changes. Being asked
-  for a PR description is not the same as being asked to create a PR
-- Commit messages: Follow the conventional commit style (`feat:`, `fix:`,
+- When asked to generate a PR description, create a `PR_DESCRIPTION.md` in the
+  project root (it is gitignored and must never be committed). Copy the entire
+  template at `.github/PULL_REQUEST_TEMPLATE.md`, do not remove any sections or
+  HTML comments, and fill in each section based on the actual changes. Being
+  asked for a PR description is not the same as being asked to create a PR
+- Commit messages follow the conventional commit style (`feat:`, `fix:`,
   `chore:`, and so on). Emoji prefixes are NOT used on human-authored commits.
   They appear only on automated `Dependabot` commits
 - No commit may go unsigned. Absent authorisation the agent never commits.
@@ -151,18 +158,20 @@ uses `Vite` and `tsc`.
   attribution, add an `Assisted-by: LLM` trailer in the message body. Otherwise
   add no attribution trailer at all, just the user's sign-off. Agents never add
   `Co-authored-by` or any other certification trailer
-- Assisted-by attribution: Where attribution for AI assistance is wanted, use an
-  `Assisted-by: LLM` trailer in the commit message body rather than a co-author
-  or sign-off trailer. Optionally list specialised analysis tools after `LLM`,
-  but never basic development tools (git, compilers, editors, linters). Only add
-  the trailer when the user has asked for AI attribution. The default is no
-  trailer at all
-- Documentation maintenance: Always update `README.md`, `AGENTS.md`, this tree,
-  configuration files, and any other documentation affected by a change, in the
-  same change. Clean as you go and take ownership of every file you touch. If
-  formatting or linting fixes issues in files you did not originally author, do
-  not revert those fixes. CI would break again. Accept responsibility for the
-  state of the codebase after your changes
+- Where attribution for AI assistance is wanted, use an `Assisted-by: LLM`
+  trailer in the commit message body rather than a co-author or sign-off
+  trailer. Optionally list specialised analysis tools after `LLM`, but never
+  basic development tools (git, compilers, editors, linters). Only add the
+  trailer when the user has asked for AI attribution. The default is no trailer
+  at all
+- Always update `README.md`, `AGENTS.md`, this tree, configuration files, and
+  any other documentation affected by a change, in the same change. Clean as you
+  go and take ownership of every file you touch. If formatting or linting fixes
+  issues in files you did not originally author, do not revert those fixes. CI
+  would break again. Accept responsibility for the state of the codebase after
+  your changes. When the `packageManager` field, the `engines` field, or the
+  `devEngines` field in `package.json` moves, the environment examples in
+  `.github/ISSUE_TEMPLATE.md` move with them in the same change
 
 ## CI/CD and releases
 
@@ -205,8 +214,9 @@ this way.
   modify anything in `/tmp` that you did not create yourself
 - Do not modify GitHub Actions workflows or the composite setup action without
   explicit permission. Propose CI fixes and wait for approval
-- Never publish to `npm` or deploy to GitHub Pages locally. Publishing runs only
-  in CD on push to `main` via OIDC trusted publishing
+- Never publish to `npm` locally. Publishing runs only in CD on push to `main`
+  via OIDC trusted publishing. The demo, if any, deploys to GitHub Pages only
+  from CD on push to `main`
 - Never rename, remove, or change the signature of anything exported from
   `src/main.tsx` without an explicit versioning discussion. Exports are a semver
   contract

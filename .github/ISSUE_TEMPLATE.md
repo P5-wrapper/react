@@ -18,11 +18,11 @@ Please fill out this template to help us address your issue as quickly as possib
 
 <!-- A clear and concise description of the issue -->
 
-## Expected Behavior
+## Expected Behaviour
 
 <!-- What did you expect to happen? -->
 
-## Actual Behavior
+## Actual Behaviour
 
 <!-- What actually happened? Include screenshots if applicable -->
 
@@ -44,7 +44,7 @@ Please fill out this template to help us address your issue as quickly as possib
 - React Version: <!-- e.g., 19.1.0 -->
 - Browser: <!-- e.g., Chrome 124, Firefox 126 -->
 - OS: <!-- e.g., macOS 15.5, Windows 11 24H2 -->
-- Node.js Version: <!-- e.g., 22.17.1 -->
+- Node.js Version: <!-- e.g., 26.0.0 -->
 
 ## Additional Context
 
