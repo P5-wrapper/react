@@ -152,11 +152,12 @@ uses `Vite` and `tsc`.
   commit must be signed with the user's own `Signed-off-by` trailer (the
   Developer Certificate of Origin), applied through the configured committer
   identity or commit helper, because the trailer is stamped with the committer
-  identity, which is the human's, and the human thereby accepts legal
-  responsibility for the change. Where the user explicitly requests AI
-  attribution, add an `Assisted-by: LLM` trailer in the message body. Otherwise
-  add no attribution trailer at all, just the user's sign-off. Agents never add
-  `Co-authored-by` or any other certification trailer
+  identity, which is the human's, so the committer identity must describe the
+  human, and the agent declines the sign-off wherever it does not, and the human
+  thereby accepts legal responsibility for the change. Where the user explicitly
+  requests AI attribution, add an `Assisted-by: LLM` trailer in the message
+  body. Otherwise add no attribution trailer at all, just the user's sign-off.
+  Agents never add `Co-authored-by` or any other certification trailer
 - Where attribution for AI assistance is wanted, use an `Assisted-by: LLM`
   trailer in the commit message body rather than a co-author or sign-off
   trailer. Optionally list specialised analysis tools after `LLM`, but never
