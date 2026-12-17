@@ -3,7 +3,7 @@
   "description": "A wrapper component that allows you to utilise P5 sketches within React apps.",
   "version": "5.0.5",
   "type": "module",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=26.0.0"
   },
@@ -100,7 +100,7 @@
   },
   "dependencies": {
     "@p5-wrapper/common": "^0.1.1",
-    "react-error-boundary": "^6.1.6"
+    "react-error-boundary": "^6.1.7"
   },
   "peerDependencies": {
     "p5": ">= 2.0.0",
@@ -108,17 +108,17 @@
     "react-dom": ">= 19.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.0",
-    "@biomejs/biome": "2.6.9",
-    "@microsoft/api-extractor": "^7.60.1",
+    "@babel/core": "^8.1.8",
+    "@biomejs/biome": "2.6.11",
+    "@microsoft/api-extractor": "^7.61.1",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/jest": "^30.0.0",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.2.1",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "babel-plugin-react-compiler": "1.0.0",
     "gh-pages": "^6.3.0",
     "happy-dom": "^21.0.4",
@@ -127,11 +127,11 @@
     "p5.record.js": "^0.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "typescript": "6.0.3",
-    "vite": "^8.3.6",
+    "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "vitest-canvas-mock": "^1.2.0"
   }
 }
