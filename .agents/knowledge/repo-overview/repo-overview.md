@@ -1,10 +1,12 @@
 ---
-kind: note
-id: repo-overview
-title: Repo overview - @p5-wrapper/react
 context: auto
+createdAt: 1796034869
+id: repo-overview
+kind: note
 summary: How the react wrapper repository is organised, its component layering, and its build pipeline.
 tags: overview, react, p5, library, demo
+title: Repo overview - @p5-wrapper/react
+updatedAt: 1797508800
 ---
 
 # Repo overview - @p5-wrapper/react

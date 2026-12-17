@@ -1,5 +1,5 @@
 ---
-kind: agent-guidelines
+kind: agents
 ---
 
 # Agent Guidelines - @p5-wrapper/react
