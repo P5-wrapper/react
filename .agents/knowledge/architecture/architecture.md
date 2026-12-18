@@ -1,10 +1,12 @@
 ---
-kind: note
-id: architecture
-title: Component layering and code philosophy
 context: search-only
+createdAt: 1796034869
+id: architecture
+kind: note
 summary: The deliberately layered component tree, the generic contract chain, and the rules that protect them.
 tags: architecture, components, contracts, react, p5
+title: Component layering and code philosophy
+updatedAt: 1797508800
 ---
 
 # Component layering and code philosophy - @p5-wrapper/react

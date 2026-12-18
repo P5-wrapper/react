@@ -1,10 +1,12 @@
 ---
-kind: note
-id: build-contract
-title: Build contract and pipeline
 context: search-only
+createdAt: 1796034869
+id: build-contract
+kind: note
 summary: The semver-protected build outputs, pinned entry filenames, externals, and the library plus demo build pipeline.
 tags: build, vite, exports, npm, pipeline
+title: Build contract and pipeline
+updatedAt: 1797508800
 ---
 
 # Build contract and pipeline - @p5-wrapper/react
